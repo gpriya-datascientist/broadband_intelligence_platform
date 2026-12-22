@@ -15,6 +15,7 @@
   --amber:   #f5a623;
   --red:     #ff4757;
   --purple:  #9b7cf8;
+  --bright:  #22d3ee;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -187,3 +188,5 @@ input[type=range] { accent-color: var(--accent); height: 4px; }
 .grad-purple { background: linear-gradient(135deg,#c4b5fd,#9b7cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .grad-green  { background: linear-gradient(135deg,#6ee7b7,#00d68f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .grad-default{ background: linear-gradient(135deg,#e8f0fe,#8ab4f8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.grad-bright { background: linear-gradient(135deg,#ffffff,#22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }

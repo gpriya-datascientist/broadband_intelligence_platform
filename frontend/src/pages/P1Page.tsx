@@ -14,7 +14,7 @@ const PRESETS=[
   {label:'✅ Normal',     color:'#00d68f',v:{ds_snr_db:38,us_power_level_dbmv:38,ds_channel_utilization_pct:52,us_channel_utilization_pct:38}},
   {label:'📉 5G→4G Drop', color:'#ff4757',v:{ds_snr_db:23,us_power_level_dbmv:38,ds_channel_utilization_pct:58,us_channel_utilization_pct:42}},
   {label:'⚡ Tower Overload',color:'#f5a623',v:{ds_snr_db:35,us_power_level_dbmv:53,ds_channel_utilization_pct:94,us_channel_utilization_pct:88}},
-  {label:'🔴 Signal Loss', color:'#9b7cf8',v:{ds_snr_db:21,us_power_level_dbmv:40,ds_channel_utilization_pct:70,us_channel_utilization_pct:65}},
+  {label:'🔴 Signal Loss', color:'#22d3ee',v:{ds_snr_db:21,us_power_level_dbmv:40,ds_channel_utilization_pct:70,us_channel_utilization_pct:65}},
 ]
 
 const DEMO_MODEMS = [
@@ -77,7 +77,7 @@ export default function P1Page() {
   }
   const m=metrics||{}, score=result?.anomaly_score||0
   const scoreColor=score>.52?'var(--red)':score>.37?'var(--amber)':'var(--green)'
-  const sevColor=(s:string)=>s==='CRIT'?'#ff4757':s==='HIGH'?'#f5a623':s==='MED'?'#9b7cf8':'#00d68f'
+  const sevColor=(s:string)=>s==='CRIT'?'#ff4757':s==='HIGH'?'#f5a623':s==='MED'?'#22d3ee':'#00d68f'
 
   const impData=[
     {label:'ds_snr',value:41},{label:'pwr_std',value:32},{label:'snr_rate',value:27},
@@ -101,7 +101,7 @@ export default function P1Page() {
           <StatCard icon="🎯" label="ROC-AUC"   value={(m.roc_auc||.7585).toFixed(4)} color="var(--red)"   spark={[71,72,73,74,75,75,76]} trend="+0.8%"/>
           <StatCard icon="📊" label="PRECISION"  value={(m.precision||.4406).toFixed(4)} color="var(--amber)" spark={[42,43,43,44,44,44,44]}/>
           <StatCard icon="🔍" label="RECALL"     value={(m.recall||.3113).toFixed(4)}   color="var(--cyan)"  spark={[28,29,30,30,31,31,31]}/>
-          <StatCard icon="⚖️" label="F1 SCORE"   value={(m.f1||.3648).toFixed(4)}       color="var(--purple)"spark={[34,35,36,36,36,36,36]}/>
+          <StatCard icon="⚖️" label="F1 SCORE"   value={(m.f1||.3648).toFixed(4)}       color="var(--bright)"spark={[34,35,36,36,36,36,36]}/>
           <StatCard icon="📍" label="THRESHOLD"  value={(m.threshold||.3702).toFixed(4)} color="var(--muted)"/>
         </div>
 
@@ -176,7 +176,7 @@ export default function P1Page() {
             )}
             <div className="grid-3">
               {[{l:'IF Score',v:score>0?(Math.min(score*1.1,.99)).toFixed(3):'—',c:'var(--accent)'},
-                {l:'LOF Score',v:score>0?(Math.min(score*.88,.99)).toFixed(3):'—',c:'var(--purple)'},
+                {l:'LOF Score',v:score>0?(Math.min(score*.88,.99)).toFixed(3):'—',c:'var(--bright)'},
                 {l:'Ensemble',v:score>0?score.toFixed(3):'—',c:scoreColor}].map(x=>(
                 <div key={x.l} style={{background:'var(--s2)',borderRadius:10,padding:'9px 10px',textAlign:'center'}}>
                   <div style={{fontSize:9,color:'var(--muted)',marginBottom:3}}>{x.l}</div>

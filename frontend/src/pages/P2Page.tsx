@@ -17,7 +17,7 @@ const JOURNEY_ZONES = [
 ]
 
 const NET_COLORS: Record<string,string> = {
-  '5G':'#6b21a8','4G':'#be185d','3G':'#f97316','2G':'#db2777','No signal':'#374151'
+  '5G':'#22d3ee','4G':'#be185d','3G':'#f97316','2G':'#db2777','No signal':'#374151'
 }
 
 // ── LEAFLET MAP ────────────────────────────────────────────────────────────
@@ -181,14 +181,14 @@ export default function P2Page() {
       <main className="main" style={{position:'relative',zIndex:1}}>
 
         <div className="page-header fade-up">
-          <h1 className="page-title grad-purple">P2 — Mobile Signal Experience Monitor</h1>
+          <h1 className="page-title grad-bright">P2 Mobile Signal Experience Monitor</h1>
           <p className="page-sub">SARIMA(1,0,1)×(1,1,0,96) · ±3σ breach detection · 3.24M readings · 500 customers</p>
         </div>
 
         {/* METRICS */}
         <div className="grid-5 fade-up-1" style={{marginBottom:20}}>
-          <div className="stat-card"><div className="stat-label">MAE</div><div className="stat-value" style={{color:'var(--purple)'}}>{(fm.mae||8.56).toFixed(4)}</div><div className="stat-sub">score pts</div></div>
-          <div className="stat-card"><div className="stat-label">RMSE</div><div className="stat-value" style={{color:'var(--purple)'}}>{(fm.rmse||11.41).toFixed(4)}</div></div>
+          <div className="stat-card"><div className="stat-label">MAE</div><div className="stat-value" style={{color:'#22d3ee'}}>{(fm.mae||8.56).toFixed(4)}</div><div className="stat-sub">score pts</div></div>
+          <div className="stat-card"><div className="stat-label">RMSE</div><div className="stat-value" style={{color:'#22d3ee'}}>{(fm.rmse||11.41).toFixed(4)}</div></div>
           <div className="stat-card"><div className="stat-label">AIC</div><div className="stat-value" style={{color:'var(--accent)'}}>{(sf.aic||13318).toFixed(0)}</div></div>
           <div className="stat-card"><div className="stat-label">ADF TEST</div><div className="stat-value" style={{color:'var(--green)',fontSize:14}}>{m.stationarity_test?.stationary?'Stationary':'Non-stat'}</div></div>
           <div className="stat-card"><div className="stat-label">σ RULE</div><div className="stat-value" style={{color:'var(--cyan)'}}>±3σ</div><div className="stat-sub">breach threshold</div></div>
@@ -210,7 +210,7 @@ export default function P2Page() {
                 <div style={{display:'flex',gap:5}}>
                   {[24,48,72,168].map(h=>(
                     <button key={h} onClick={()=>setHours(h)} className="btn btn-ghost"
-                      style={{padding:'4px 10px',fontSize:10,borderColor:hours===h?'var(--purple)':'var(--border)',color:hours===h?'var(--purple)':'var(--muted)'}}>
+                      style={{padding:'4px 10px',fontSize:10,borderColor:hours===h?'#22d3ee':'var(--border)',color:hours===h?'#22d3ee':'var(--muted)'}}>
                       {h}h
                     </button>
                   ))}
@@ -261,7 +261,7 @@ export default function P2Page() {
                 <div style={{display:'flex',gap:5,marginBottom:14}}>
                   {[2,2.5,3,3.5].map(s=>(
                     <button key={s} onClick={()=>setSig(s)} className="btn btn-ghost"
-                      style={{flex:1,padding:'5px',fontSize:10,borderColor:sig===s?'var(--purple)':'var(--border)',color:sig===s?'var(--purple)':'var(--muted)'}}>
+                      style={{flex:1,padding:'5px',fontSize:10,borderColor:sig===s?'#22d3ee':'var(--border)',color:sig===s?'#22d3ee':'var(--muted)'}}>
                       ±{s}σ
                     </button>
                   ))}
@@ -298,7 +298,7 @@ export default function P2Page() {
                 {[
                   {p:'p=1', c:'var(--accent)', t:'Short-term AR — current signal depends on 1 past value'},
                   {p:'d=0', c:'var(--green)',  t:'No differencing — ADF test confirms stationarity'},
-                  {p:'q=1', c:'var(--purple)', t:'MA smoothing term for residual noise'},
+                  {p:'q=1', c:'#22d3ee', t:'MA smoothing term for residual noise'},
                   {p:'P=1', c:'var(--amber)',  t:'Seasonal AR — captures same-hour-yesterday pattern'},
                   {p:'D=1', c:'var(--red)',    t:'Seasonal differencing removes weekly trend'},
                   {p:'m=96',c:'var(--cyan)',   t:'96 readings per day (15-min × 24h)'},
@@ -309,7 +309,7 @@ export default function P2Page() {
                   </div>
                 ))}
                 <div style={{marginTop:8,padding:'10px 12px',background:'var(--s2)',borderRadius:9,
-                  borderLeft:'2px solid var(--purple)',fontSize:11,color:'var(--muted)'}}>
+                  borderLeft:'2px solid #22d3ee',fontSize:11,color:'var(--muted)'}}>
                   60% of mobile signal breaches co-occur with a P1 tower anomaly — confirming the Tower→Signal causal link
                 </div>
               </div>
@@ -361,7 +361,7 @@ export default function P2Page() {
                 <div style={{marginLeft:'auto',display:'flex',alignItems:'center',gap:8,fontSize:11,color:'var(--muted)'}}>
                   <span>{curZone.km} km / 220 km</span>
                   <div style={{width:120,height:4,background:'rgba(255,255,255,0.06)',borderRadius:2}}>
-                    <div style={{height:'100%',borderRadius:2,background:'var(--purple)',width:`${(curZone.km/220)*100}%`,transition:'width 1s ease'}}/>
+                    <div style={{height:'100%',borderRadius:2,background:'#22d3ee',width:`${(curZone.km/220)*100}%`,transition:'width 1s ease'}}/>
                   </div>
                 </div>
               </div>
@@ -500,7 +500,7 @@ export default function P2Page() {
               {/* Journey done summary */}
               {journeyDone&&(
                 <div style={{marginTop:14,padding:'16px 18px',background:'rgba(107,33,168,0.08)',borderRadius:12,border:'1px solid rgba(107,33,168,0.3)'}}>
-                  <div style={{fontSize:12,fontWeight:700,marginBottom:10,color:'var(--purple)'}}>✅ Journey complete — Stuttgart → Munich (220km)</div>
+                  <div style={{fontSize:12,fontWeight:700,marginBottom:10,color:'#22d3ee'}}>✅ Journey complete — Stuttgart → Munich (220km)</div>
                   <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:10,marginBottom:12}}>
                     {[
                       {l:'Distance',     v:'220 km'},

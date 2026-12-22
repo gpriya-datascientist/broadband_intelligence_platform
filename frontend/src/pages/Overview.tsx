@@ -83,7 +83,7 @@ export default function Overview() {
           borderRadius:14,marginBottom:22,flexWrap:'wrap'}}>
           {[
             {dot:'#ff4757',label:'P1 — Tower Anomaly',      out:'tower_anomaly_count · signal_flag'},
-            {dot:'#9b7cf8',label:'P2 — Mobile Experience',  out:'breach_count_30d · network_drops'},
+            {dot:'#22d3ee',label:'P2 — Mobile Experience',  out:'breach_count_30d · network_drops'},
             {dot:'#00d68f',label:'P3 — Churn Prediction',   out:'retention action'},
           ].map((p,i)=>(
             <div key={i} style={{display:'flex',alignItems:'center',gap:8}}>
@@ -103,7 +103,7 @@ export default function Overview() {
             sub={`of 500 · ${(liveStats.modemsFlagged/5).toFixed(1)}%`}
             color="var(--red)" spark={anomalyTrend.map(v=>v*5)} trend="+2.3%"/>
           <StatCard icon="📵" label="SIGNAL BREACHES" value={liveStats.wifiBreaches}
-            sub="active now · ±3σ rule" color="var(--purple)"
+            sub="active now · ±3σ rule" color="var(--bright)"
             spark={breachTrend.map(v=>v*3)} trend="-0.5%"/>
           <StatCard icon="⚠️" label="HIGH RISK CUSTOMERS" value={liveStats.highRiskCustomers}
             sub={`${(p3.roc_auc||0.84).toFixed(3)} ROC-AUC`} color="var(--amber)"
@@ -164,7 +164,7 @@ export default function Overview() {
               model:'IF + LOF Ensemble', rows:'4.32M', interval:'15 min',
               auc: p1.roc_auc||0.7585, recall: p1.recall||0.311,
               radarData:[{label:'AUC',value:76},{label:'Recall',value:31},{label:'Prec',value:44},{label:'F1',value:36},{label:'Cov',value:88}] },
-            { color:'#9b7cf8', dot:'🟣', title:'P2 — Mobile Experience', href:'/p2',
+            { color:'#22d3ee', dot:'🟣', title:'P2 — Mobile Experience', href:'/p2',
               model:'SARIMA + ±3σ', rows:'3.24M', interval:'15 min',
               auc: null, recall: null,
               mae: p2.forecast_metrics?.mae||8.56, aic: p2.sarima_fit?.aic||13318,

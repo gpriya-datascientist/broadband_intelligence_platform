@@ -77,7 +77,9 @@ export default function P3Page() {
       const r = await fetch(`${API}/api/p3/predict`, {
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
       })
+      if (!r.ok) throw new Error('API ' + r.status)
       const d = await r.json()
+      if (typeof d.churn_probability !== 'number' || isNaN(d.churn_probability)) throw new Error('bad response')
       setResult({ ...d, churn_probability: d.churn_probability, threshold: THR,
         churn_prediction: d.churn_probability >= THR,
         risk_level: d.churn_probability >= 0.65 ? 'High' : d.churn_probability >= THR ? 'Medium' : 'Low' })
@@ -247,7 +249,7 @@ export default function P3Page() {
                 {l:'Tenure (months)',          min:1,  max:72,  step:1,  val:tenure,   set:setTenure,   color:'var(--accent)'},
                 {l:'Monthly charges ($)',       min:20, max:120, step:1,  val:charges,  set:setCharges,  color:'var(--accent)'},
                 {l:'Tower anomalies last 30d 🔴',  min:0,  max:300, step:5,  val:anomCnt,  set:setAnomCnt,  color:'#ff4757'},
-                {l:'Signal breaches last 30d 🟣',   min:0,  max:100, step:1,  val:wifiBr,   set:setWifiBr,   color:'#9b7cf8'},
+                {l:'Signal breaches last 30d 🟣',   min:0,  max:100, step:1,  val:wifiBr,   set:setWifiBr,   color:'#22d3ee'},
                 {l:'Days since network event',  min:0,  max:90,  step:1,  val:daysLast, set:setDaysLast, color:'var(--amber)'},
               ].map(s=>(
                 <div key={s.l} style={{marginBottom:11}}>
@@ -441,7 +443,7 @@ export default function P3Page() {
                         </div>
                         {[
                           {l:'Tower anomalies 30d',v:p.anomaly_count_30d||0,   max:200,c:'#ff4757'},
-                          {l:'Signal breaches 30d', v:p.wifi_breach_count_30d||0,max:50,c:'#9b7cf8'},
+                          {l:'Signal breaches 30d', v:p.wifi_breach_count_30d||0,max:50,c:'#22d3ee'},
                           {l:'Churn prob',           v:pct,                      max:100,c:col},
                         ].map(row=>(
                           <div key={row.l} style={{marginBottom:8}}>
@@ -513,9 +515,9 @@ export default function P3Page() {
               <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:18}}>
                 {[
                   {l:'Input',  d:12,  c:'var(--accent)', n:'12 features: CRM + P1 network + P2 Wi-Fi'},
-                  {l:'Dense',  d:128, c:'var(--purple)', n:'ReLU · BatchNorm · Dropout 0.30'},
-                  {l:'Dense',  d:64,  c:'var(--purple)', n:'ReLU · BatchNorm · Dropout 0.25'},
-                  {l:'Dense',  d:32,  c:'var(--purple)', n:'ReLU · Dropout 0.20'},
+                  {l:'Dense',  d:128, c:'var(--bright)', n:'ReLU · BatchNorm · Dropout 0.30'},
+                  {l:'Dense',  d:64,  c:'var(--bright)', n:'ReLU · BatchNorm · Dropout 0.25'},
+                  {l:'Dense',  d:32,  c:'var(--bright)', n:'ReLU · Dropout 0.20'},
                   {l:'Output', d:1,   c:'var(--green)',  n:'Sigmoid → churn probability [0,1]'},
                 ].map((l,i)=>(
                   <div key={i} style={{display:'flex',alignItems:'center',gap:12}}>
@@ -559,8 +561,8 @@ export default function P3Page() {
               {[
                 {from:'P1 Tower',  feat:'anomaly_count_30d',       c:'#ff4757', note:'↑ count → ↑ churn probability'},
                 {from:'P1 Tower',  feat:'anomaly_severity_score',   c:'var(--muted)',note:'DROPPED — r=1.0 duplicate'},
-                {from:'P2 Mobile', feat:'wifi_breach_count_30d',    c:'#9b7cf8', note:'↑ breaches → ↑ churn probability'},
-                {from:'P2 Mobile', feat:'days_since_last_anomaly',  c:'#9b7cf8', note:'↓ days → ↑ churn probability'},
+                {from:'P2 Mobile', feat:'wifi_breach_count_30d',    c:'#22d3ee', note:'↑ breaches → ↑ churn probability'},
+                {from:'P2 Mobile', feat:'days_since_last_anomaly',  c:'#22d3ee', note:'↓ days → ↑ churn probability'},
               ].map((f,i)=>(
                 <div key={i} style={{display:'flex',alignItems:'center',gap:8,padding:'7px 10px',
                   background:'var(--s2)',borderRadius:7,marginBottom:5,opacity:f.c==='var(--muted)'?.4:1}}>
