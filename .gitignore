@@ -16,3 +16,12 @@ frontend/node_modules/
 node_modules/
 .env
 .idea/
+
+.venv/
+*.err
+*.out
+vite.log
+data/care_live.db
+frontend/.env.local
+data/models/p3c_*.joblib
+__pycache__/

@@ -101,7 +101,7 @@ def load_models():
         with open(MODEL_DIR / "p3_metrics.json") as f:
             store.p3_metrics = json.load(f)
         store.p3_threshold = store.p3_metrics.get("threshold", 0.35)
-        store.p3_features  = store.p3_metrics.get("features", [])
+        store.p3_features  = store.p3_metrics.get("features_used") or store.p3_metrics.get("features", [])
         print("[startup] P3 model loaded")
     except Exception as e:
         print(f"[startup] P3 load failed: {e}")
@@ -366,3 +366,13 @@ def get_forecast_sample(limit: int = 168):
         return df.head(limit).to_dict(orient="records")
     except Exception as e:
         raise HTTPException(500, f"Forecast sample unavailable: {e}")
+
+
+# --- Customer-care extension (additive): live contact stream, intent classifier, care-aware churn ---
+from api.care import router as care_router, start_care_live
+app.include_router(care_router)
+
+
+@app.on_event('startup')
+def _start_care():
+    start_care_live()

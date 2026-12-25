@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react'
+import CareTab from '../components/CareTab'
 import { ParticleCanvas, Sidebar, StatCard, Div, AreaChart, Donut, Radar, FlipCard, ProgressBar } from '../components/UI'
 
-const API = 'http://localhost:8000'
+const API = (import.meta as any).env?.VITE_API ?? 'http://localhost:8000'
 
 export default function P3Page() {
   const [metrics, setMetrics]        = useState<any>(null)
   const [predictions, setPredictions]= useState<any[]>([])
   const [shap, setShap]              = useState<any[]>([])
-  const [tab, setTab]                = useState<'predict'|'batch'|'shap'|'model'>('predict')
+  const [tab, setTab]                = useState<'predict'|'batch'|'shap'|'model'|'care'>('predict')
   const [loading, setLoading]        = useState(false)
   const [result, setResult]          = useState<any>(null)
   const [scored, setScored]          = useState(false)
@@ -198,10 +199,13 @@ export default function P3Page() {
             ['batch',  `📋 Batch (${batchData.length} customers)`],
             ['shap',   '🧠 SHAP Importance'],
             ['model',  '🏗 Architecture'],
+            ['care',   '📞 Customer Care'],
           ] as const).map(([k,l])=>(
             <button key={k} className={`tab-btn${tab===k?' active':''}`} onClick={()=>setTab(k)}>{l}</button>
           ))}
         </div>
+
+        {tab==='care' && <CareTab api={API} />}
 
         {/* ── PREDICT TAB ── */}
         {tab==='predict'&&(

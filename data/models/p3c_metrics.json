@@ -1,0 +1,292 @@
+{
+  "note": "Simulated care data. The care behaviour is generated to correlate with churn, so the gain is by construction; it shows the pipeline works.",
+  "customers": 500,
+  "contacts": 1528,
+  "intent": {
+    "intents": [
+      "billing_question",
+      "billing_dispute",
+      "outage_report",
+      "slow_speed",
+      "technical_help",
+      "plan_change",
+      "cancel_service",
+      "competitor_offer"
+    ],
+    "n_train": 2520,
+    "n_test": 840,
+    "holdout_accuracy": 0.9476190476190476,
+    "holdout_macro_f1": 0.9476137439468255,
+    "handwritten_n": 25,
+    "handwritten_accuracy": 0.84,
+    "handwritten_errors": [
+      {
+        "text": "the whole building has lost its connection since last night",
+        "true": "outage_report",
+        "pred": "slow_speed"
+      },
+      {
+        "text": "everything loads painfully slowly after dinner",
+        "true": "slow_speed",
+        "pred": "outage_report"
+      },
+      {
+        "text": "is there a cheaper option for my usage",
+        "true": "plan_change",
+        "pred": "outage_report"
+      },
+      {
+        "text": "I am relocating next month, can you move my line",
+        "true": "plan_change",
+        "pred": "cancel_service"
+      }
+    ],
+    "confusion": [
+      [
+        101,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        101,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        99,
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        3,
+        98,
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        2,
+        0,
+        99,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        100,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        102,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        3,
+        0,
+        1,
+        3,
+        96
+      ]
+    ],
+    "per_intent_f1": {
+      "billing_question": 0.9483568075117371,
+      "billing_dispute": 0.9619047619047619,
+      "outage_report": 0.9339622641509434,
+      "slow_speed": 0.937799043062201,
+      "technical_help": 0.9611650485436893,
+      "plan_change": 0.9523809523809523,
+      "cancel_service": 0.9622641509433962,
+      "competitor_offer": 0.9230769230769231
+    },
+    "on_contact_log_accuracy": 0.9535340314136126
+  },
+  "cv": {
+    "logreg": {
+      "auc_base": 0.8510135135135133,
+      "auc_base_sd": 0.05524321526253771,
+      "auc_care": 0.9239345114345114,
+      "auc_care_sd": 0.03415369016189402,
+      "ap_base": 0.6853631029985725,
+      "ap_care": 0.854224378217104,
+      "auc_gain": 0.07292099792099796,
+      "auc_gain_se": 0.011348970101608766,
+      "folds_better": 20,
+      "folds": 20
+    },
+    "mlp": {
+      "auc_base": 0.6774168399168399,
+      "auc_base_sd": 0.0735672436297652,
+      "auc_care": 0.8577442827442827,
+      "auc_care_sd": 0.10546967546512781,
+      "ap_base": 0.4396488957048958,
+      "ap_care": 0.7608663376509288,
+      "auc_gain": 0.18032744282744284,
+      "auc_gain_se": 0.02376281741435302,
+      "folds_better": 18,
+      "folds": 20
+    },
+    "hgb": {
+      "auc_base": 0.8591995841995843,
+      "auc_base_sd": 0.044665867037948975,
+      "auc_care": 0.9399428274428272,
+      "auc_care_sd": 0.02511824455397921,
+      "ap_base": 0.6836621391633673,
+      "ap_care": 0.8750167404597423,
+      "auc_gain": 0.08074324324324327,
+      "auc_gain_se": 0.007526902328218869,
+      "folds_better": 20,
+      "folds": 20
+    }
+  },
+  "best_model": "hgb",
+  "features_base": [
+    "contract_type",
+    "payment_method",
+    "internet_service_type",
+    "tenure_months",
+    "monthly_charges",
+    "charge_per_tenure_ratio",
+    "tech_support_flag",
+    "paperless_billing_flag",
+    "service_call_frequency_30d",
+    "anomaly_count_30d",
+    "wifi_breach_count_30d",
+    "days_since_last_anomaly"
+  ],
+  "features_care": [
+    "contract_type",
+    "payment_method",
+    "internet_service_type",
+    "plan_type",
+    "tenure_months",
+    "monthly_charges",
+    "charge_per_tenure_ratio",
+    "tech_support_flag",
+    "paperless_billing_flag",
+    "service_call_frequency_30d",
+    "anomaly_count_30d",
+    "wifi_breach_count_30d",
+    "days_since_last_anomaly",
+    "care_calls_30d",
+    "care_calls_90d",
+    "repeat_contacts_7d",
+    "dispute_count_90d",
+    "open_disputes",
+    "cancel_intent_90d",
+    "competitor_intent_90d",
+    "negative_sentiment_share",
+    "unresolved_share_90d",
+    "days_since_last_contact"
+  ],
+  "oof": {
+    "roc_auc": 0.9345322245322245,
+    "avg_prec": 0.8601137734633802,
+    "threshold": 0.2982527240636302,
+    "precision": 0.6962025316455697,
+    "recall": 0.8461538461538461,
+    "f1": 0.763888888888889
+  },
+  "importance_auc_drop": {
+    "contract_type": 0.1103349503349504,
+    "unresolved_share_90d": 0.05108801108801118,
+    "charge_per_tenure_ratio": 0.03513051513051521,
+    "internet_service_type": 0.014654654654654733,
+    "tech_support_flag": 0.013083853083853172,
+    "repeat_contacts_7d": 0.012612612612612697,
+    "monthly_charges": 0.012529452529452612,
+    "tenure_months": 0.008537768537768619,
+    "cancel_intent_90d": 0.007586047586047666,
+    "anomaly_count_30d": 0.005701085701085788,
+    "payment_method": 0.004185724185724275,
+    "days_since_last_contact": 0.002457842457842534
+  },
+  "segments": {
+    "Postpaid": {
+      "customers": 400,
+      "churn_rate": 0.2025,
+      "avg_risk": 0.201749,
+      "avg_calls_90d": 2.9125,
+      "dispute_rate": 0.1625,
+      "cancel_or_competitor_share": 0.1875
+    },
+    "Prepaid": {
+      "customers": 100,
+      "churn_rate": 0.49,
+      "avg_risk": 0.4699049999999999,
+      "avg_calls_90d": 3.63,
+      "dispute_rate": 0.3,
+      "cancel_or_competitor_share": 0.29
+    }
+  },
+  "intent_mix": {
+    "churners": {
+      "billing_question": 0.06125574272588055,
+      "billing_dispute": 0.10872894333843798,
+      "outage_report": 0.28637059724349156,
+      "slow_speed": 0.2649310872894334,
+      "technical_help": 0.06584992343032159,
+      "plan_change": 0.05819295558958652,
+      "cancel_service": 0.08575803981623277,
+      "competitor_offer": 0.06891271056661562
+    },
+    "stayers": {
+      "billing_question": 0.12342857142857143,
+      "billing_dispute": 0.048,
+      "outage_report": 0.29942857142857143,
+      "slow_speed": 0.2674285714285714,
+      "technical_help": 0.11657142857142858,
+      "plan_change": 0.09485714285714286,
+      "cancel_service": 0.017142857142857144,
+      "competitor_offer": 0.03314285714285714
+    }
+  },
+  "corr_with_churn": {
+    "care_calls_30d": 0.3253797734471791,
+    "care_calls_90d": 0.4221455554595729,
+    "repeat_contacts_7d": 0.44482682723367134,
+    "dispute_count_90d": 0.3729437933498594,
+    "open_disputes": 0.302553679277626,
+    "cancel_intent_90d": 0.3848301311996543,
+    "competitor_intent_90d": 0.281500340186864,
+    "negative_sentiment_share": 0.04878473744708831,
+    "unresolved_share_90d": 0.4711041144118711,
+    "days_since_last_contact": -0.24675867418189473
+  },
+  "threshold": 0.2982527240636302,
+  "high_risk_threshold": 0.4982527240636302
+}
